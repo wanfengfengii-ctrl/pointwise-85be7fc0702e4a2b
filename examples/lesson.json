@@ -1,0 +1,11 @@
+{
+  "lesson_id": "rongqiao-evening",
+  "questions": [
+    {"question_id": "Q1", "prompt": "哪一份记录符合现场线索？", "options": ["A", "B", "C"], "answer": "A"},
+    {"question_id": "Q2", "prompt": "哪一个记号出自值班记录？", "options": ["D", "E", "F"], "answer": "D"}
+  ],
+  "cards": [
+    {"card_id": "K1", "text": "核对时间栏，记录只可能是 A 或 B，记号只可能是 D 或 E。", "constraints": {"Q1": ["A", "B"], "Q2": ["D", "E"]}},
+    {"card_id": "K2", "text": "核对出处，记录只可能是 A 或 C，记号仍只可能是 D 或 E。", "constraints": {"Q1": ["A", "C"], "Q2": ["D", "E"]}}
+  ]
+}

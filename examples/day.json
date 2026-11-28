@@ -1,0 +1,11 @@
+[
+  {"path": "/open", "body": {"revision_id": "$sample_revision", "seats": ["S1", "S2"]}, "keep": ["round_id"]},
+  {"path": "/submit", "body": {"round_id": "$round_id", "seat_id": "S1", "question_id": "Q1", "choice": "A", "operation_id": "early"}},
+  {"path": "/show", "body": {"round_id": "$round_id", "card_id": "K1", "operation_id": "display-first"}},
+  {"path": "/show", "body": {"round_id": "$round_id", "card_id": "K2", "operation_id": "display-second"}},
+  {"path": "/submit", "body": {"round_id": "$round_id", "seat_id": "S2", "question_id": "Q1", "choice": "A", "operation_id": "later"}},
+  {"path": "/submit", "body": {"round_id": "$round_id", "seat_id": "S1", "question_id": "Q2", "choice": "E", "operation_id": "second-question"}},
+  {"path": "/lookup", "body": {"round_id": "$round_id", "operation_id": "early"}},
+  {"path": "/close", "body": {"round_id": "$round_id"}, "keep": ["review_id"]},
+  {"path": "/get_review", "body": {"review_id": "$review_id"}}
+]
