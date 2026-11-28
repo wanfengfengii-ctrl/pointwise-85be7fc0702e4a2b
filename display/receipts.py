@@ -42,6 +42,18 @@ class DisplayReceiptStore:
             (canonical_json(event.payload()), event.operation_id, event.round_id, event.card.card_id),
         )
 
+    def record_observed(self, round_id, events):
+        # Screen-confirmed events are authoritative. Fill in any intent whose
+        # classroom reply was lost and ignore events already recorded.
+        for event in events:
+            if event.round_id != round_id:
+                continue
+            self.connection.execute(
+                '''UPDATE display_receipts SET event_json = ?
+                   WHERE operation_id = ? AND round_id = ? AND card_id = ? AND event_json IS NULL''',
+                (canonical_json(event.payload()), event.operation_id, round_id, event.card.card_id),
+            )
+
     def list_unresolved(self, round_id):
         rows = self.connection.execute(
             'SELECT * FROM display_receipts WHERE round_id = ? AND event_json IS NULL', (round_id,),

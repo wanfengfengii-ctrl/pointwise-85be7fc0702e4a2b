@@ -61,3 +61,13 @@ CREATE TABLE IF NOT EXISTS display_events (
     constraints_json TEXT NOT NULL,
     PRIMARY KEY (round_id, sequence)
 );
+-- Admission fences hold queued deliveries back while the screen has confirmed
+-- an answer can be handled but that answer is not yet formally accepted.
+-- They are transient: a restart clears them so the original card number can be
+-- handled again.
+CREATE TABLE IF NOT EXISTS display_fences (
+    round_id INTEGER NOT NULL,
+    token TEXT NOT NULL,
+    PRIMARY KEY (round_id, token)
+);
+DELETE FROM display_fences;

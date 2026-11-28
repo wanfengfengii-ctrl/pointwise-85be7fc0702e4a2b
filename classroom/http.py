@@ -12,9 +12,10 @@ from answers.receipts import lookup
 from classroom.close_round import close_round
 from classroom.database import PROJECT_ROOT, initialize_database, open_database
 from classroom.open_round import open_round
-from classroom.protocol import ApiError, canonical_json, integer_value, object_value, post_json
+from classroom.protocol import (ApiError, canonical_json, integer_value, object_value, post_json,
+                                text_value)
 from display.commands import query_screen, show
-from display.screen import publish_screen, read_screen
+from display.screen import publish_screen, read_screen, release_screen
 from lesson.drafts import save_lesson, seed_sample_lesson
 from review.readback import get_review
 
@@ -26,8 +27,11 @@ def _screen_state(connection, payload):
 
 def _screen_cut(connection, payload):
     round_id = integer_value(payload.get('round_id'), 'round_id')
-    epoch = integer_value(payload.get('epoch'), 'epoch', minimum=0)
-    return read_screen(connection, round_id, cut_epoch=epoch).payload()
+    integer_value(payload.get('epoch'), 'epoch', minimum=0)
+    token = payload.get('token')
+    if token is not None:
+        token = text_value(token, 'token')
+    return read_screen(connection, round_id, cut_token=token).payload()
 
 
 class ClassroomRequestHandler(BaseHTTPRequestHandler):
@@ -36,7 +40,8 @@ class ClassroomRequestHandler(BaseHTTPRequestHandler):
         '/lookup': lookup, '/get_review': get_review,
     }
     connected_routes = {'/show': show, '/screen': query_screen, '/submit': submit, '/close': close_round}
-    screen_routes = {'/publish': publish_screen, '/state': _screen_state, '/cut': _screen_cut}
+    screen_routes = {'/publish': publish_screen, '/state': _screen_state, '/cut': _screen_cut,
+                     '/release': release_screen}
 
     def log_message(self, format, *args):
         # Application results are returned to callers, including structured errors.
